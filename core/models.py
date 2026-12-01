@@ -1,5 +1,3 @@
-Models
- · PY
 from django.db import models
  
  
