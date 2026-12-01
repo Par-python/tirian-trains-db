@@ -6,13 +6,26 @@ def trip_list(request):
     with connection.cursor() as cur:
         cur.execute("""
             SELECT t.trip_id, t.service_date, t.departure_time, t.arrival_time,
-                   t.route_id, r.route_type, t.train_id, t.cost
+                   t.route_id, r.route_type, t.train_id, t.cost,
+                   to_char(t.arrival_time - t.departure_time, 'FMHH24 "hr" MI "min"') AS duration,
+                   (SELECT s.stop_name FROM routestop rs JOIN stop s ON s.stop_id = rs.stop_id
+                    WHERE rs.route_id = t.route_id ORDER BY rs.stop_no ASC LIMIT 1) AS origin,
+                   (SELECT s.stop_name FROM routestop rs JOIN stop s ON s.stop_id = rs.stop_id
+                    WHERE rs.route_id = t.route_id ORDER BY rs.stop_no DESC LIMIT 1) AS destination
             FROM trip t
             JOIN route r ON r.route_id = t.route_id
             ORDER BY t.service_date, t.departure_time
         """)
         trips = cur.fetchall()
-    return render(request, 'core/trip_list.html', {'trips': trips})
+
+        cur.execute("""
+            SELECT rs.route_id, rs.stop_no, s.stop_name
+            FROM routestop rs
+            JOIN stop s ON s.stop_id = rs.stop_id
+            ORDER BY rs.route_id, rs.stop_no
+        """)
+        stops = cur.fetchall()
+    return render(request, 'core/trip_list.html', {'trips': trips, 'stops': stops})
 
 
 def trip_add(request):
