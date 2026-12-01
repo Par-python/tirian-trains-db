@@ -16,10 +16,10 @@ FROM route
 ORDER BY route_id;
 
 -- Check for doubling booking
-SELECT trip_id,
+SELECT trip_id
 FROM trip
 WHERE train_id = 1
-    AND ervice_date = '2026-12-01'
+    AND service_date = '2026-12-01'
     AND departure_time < '08:00'
     AND arrival_time > '07:30';
 
