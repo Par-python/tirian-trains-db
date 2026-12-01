@@ -18,10 +18,10 @@ ORDER BY route_id;
 -- Check for doubling booking
 SELECT trip_id
 FROM trip
-WHERE train_id = 1
-    AND service_date = '2026-12-01'
-    AND departure_time < '08:00'
-    AND arrival_time > '07:30';
+WHERE train_id = 451621
+    AND service_date = '2026-12-11'
+    AND departure_time < '08:20'
+    AND arrival_time > '08:05';
 
 -- All route stops
 SELECT rs.route_id, rs.stop_no, s.stop_name
