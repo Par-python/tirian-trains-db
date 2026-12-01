@@ -1,9 +1,10 @@
 {% extends 'core/base.html' %}
 
 {% block content %}
+<div class="form-page">
 <h2>Add Trip</h2>
 
-{% for e in errors %}<p class="errors">{{ e }}</p>{% endfor %}
+{% for e in errors %}<p>{{ e }}</p>{% endfor %}
 
 <form method="post">
     {% csrf_token %}
@@ -12,7 +13,7 @@
         <select name="train_id" required>
             <option value="">choose a train</option>
             {% for t in trains %}
-            <option value="{{ t.0 }}">Train: {{ t.0 }}</option>
+            <option value="{{ t.0 }}">Train {{ t.0 }} ({{ t.1 }})</option>
             {% endfor %}
         </select>
     </label>
@@ -21,16 +22,17 @@
         <select name="route_id" required>
             <option value="">choose a route</option>
             {% for r in routes %}
-            <option value="{{ r.0 }}">Route: {{ r.0 }}</option>
+            <option value="{{ r.0 }}">Route {{ r.0 }}: {{ r.2 }} ({{ r.1 }})</option>
             {% endfor %}
         </select>
     </label>
 
-    <label>Service date <input type="date" name="service_date" required></label>
+    <label>Trip date <input type="date" name="service_date" required></label>
     <label>Departure time <input type="time" name="departure_time" required></label>
     <label>Arrival time <input type="time" name="arrival_time" required></label>
     <label>Cost <input type="number" name="cost" step="0.01" min="0.01" required></label>
 
     <button type="submit">Add Trip</button>
 </form>
+</div>
 {% endblock %}

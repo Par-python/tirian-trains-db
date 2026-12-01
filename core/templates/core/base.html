@@ -1,16 +1,27 @@
+{% load static %}
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tirian Trains</title>
+    <link rel="stylesheet" href="{% static 'core/main.css' %}">
 </head>
 <body>
-    <h1>Tirian Trains</h1>
-    <nav>
-        <a href="{% url 'trip_list' %}">Trip List</a>
-        <a href="{% url 'trip_add' %}">Add Trip</a>
-    </nav>
-    <hr>
-    {% block content %}{% endblock %}
+    <header>
+        <h1>Tirian Trains</h1>
+        <nav>
+            <details class="menu">
+                <summary>Trips ▾</summary>
+                <div class="menu-items">
+                    <a href="{% url 'trip_list' %}">View List</a>
+                    <a href="{% url 'trip_add' %}">Add Trip</a>
+                </div>
+            </details>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
 </body>
 </html>

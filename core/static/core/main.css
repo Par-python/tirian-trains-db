@@ -1,0 +1,186 @@
+:root {
+    --yellow: #facc15;
+    --yellow-dark: #eab308;
+    --yellow-light: #fefce8;
+    --border: #e5e7eb;
+    --text: #1f2937;
+    --muted: #6b7280;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #ffffff;
+    color: var(--text);
+}
+
+/* Top bar */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background: var(--yellow);
+    color: var(--text);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Trips dropdown */
+.menu {
+    position: relative;
+}
+
+.menu summary {
+    padding: 8px 14px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.menu summary:hover,
+.menu[open] summary {
+    background: var(--yellow-dark);
+}
+
+.menu-items {
+    position: absolute;
+    right: 0;
+    margin-top: 6px;
+    min-width: 160px;
+    padding: 6px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.menu-items a {
+    display: block;
+    padding: 8px 12px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.menu-items a:hover {
+    background: var(--yellow-light);
+}
+
+/* Page content */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 40px;
+}
+
+h2 {
+    margin: 32px 0 12px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+h2:first-child {
+    margin-top: 0;
+}
+
+/* Tables */
+.table-wrap {
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    padding: 12px 16px;
+    background: var(--yellow);
+    color: var(--text);
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+td {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+tr:hover td {
+    background: var(--yellow-light);
+}
+
+/* Add Trip form, centered on the page */
+.form-page {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+form {
+    padding: 24px;
+    border: 1px solid var(--border);
+}
+
+label {
+    display: block;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--text);
+    background: #ffffff;
+    border: 1px solid var(--border);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--yellow-dark);
+}
+
+button {
+    padding: 10px 20px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--yellow);
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--yellow-dark);
+}
+
+
+@media (max-width: 600px) {
+    header {
+        padding: 16px 20px;
+    }
+
+    main {
+        padding: 24px 20px;
+    }
+}

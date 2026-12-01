@@ -3,6 +3,7 @@
 {% block content %}
 <h2>Trips</h2>
 
+<div class="table-wrap">
 <table>
     <tr>
         <th>Trip</th><th>Train</th><th>Origin</th><th>Destination</th><th>Date</th>
@@ -17,17 +18,36 @@
     <tr><td colspan="10">No trips yet.</td></tr>
     {% endfor %}
 </table>
+</div>
+<h2>Routes</h2>
 
-<h2>Route Stops</h2>
-
+<div class="table-wrap">
 <table>
     <tr>
-        <th>Route</th><th>Stop No.</th><th>Stop</th>
+        <th>Route</th><th>Type</th><th>Stops</th>
     </tr>
-    {% for s in stops %}
+    {% for r in routes %}
     <tr>
-        <td>{{ s.0 }}</td><td>{{ s.1 }}</td><td>{{ s.2 }}</td>
+        <td>{{ r.0 }}</td><td>{{ r.1 }}</td><td>{{ r.2 }}</td>
     </tr>
     {% endfor %}
 </table>
+</div>
+
+<h2>Stations</h2>
+
+<div class="table-wrap">
+<table>
+    <tr>
+        <th>Station</th><th>Local</th><th>Inter-town</th>
+    </tr>
+    {% for s in stations %}
+    <tr>
+        <td>{{ s.0 }}</td>
+        <td>{% if s.1 %}Yes{% else %}No{% endif %}</td>
+        <td>{% if s.2 %}Yes{% else %}No{% endif %}</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
 {% endblock %}
