@@ -30,7 +30,7 @@ INSERT INTO maintenancerecord (maintenance_date, condition, crew_id, train_id) V
 INSERT INTO maintenancetask (maintenance_id, task) VALUES (1, 'Cleaning');
 INSERT INTO maintenancetask (maintenance_id, task) VALUES (2, 'Replacement of brakes');
 INSERT INTO maintenancetask (maintenance_id, task) VALUES (3, 'Oil change');
-INSERT INTO maintenancetask (maintenance_id, task) VALUES (4, 'Brake cheak');
+INSERT INTO maintenancetask (maintenance_id, task) VALUES (4, 'Brake check');
 INSERT INTO maintenancetask (maintenance_id, task) VALUES (5, 'Sliding door repair');
 
 -- STOP

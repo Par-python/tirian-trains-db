@@ -17,7 +17,7 @@ ORDER BY train_id;
 
 -- Every route with its stops in order
 SELECT r.route_id, r.route_type,
-       STRING_AGG(s.stop_name, ' → ' ORDER BY rs.stop_no) AS stops
+       STRING_AGG(s.stop_name, ' -> ' ORDER BY rs.stop_no) AS stops
 FROM route r
 JOIN routestop rs ON rs.route_id = r.route_id
 JOIN stop s ON s.stop_id = rs.stop_id
